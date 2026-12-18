@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "undo-fix-gate"
+version = "1.0.0"
+description = "Revert-to-HEAD TDD Witness & AI PR Slice Gate: proves new tests fail when implementation hunks are reverted in an ephemeral worktree, enforces 700-LOC slice and unasked-scope budgets, and emits JSON & SARIF v2.1.0."
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "skupriienko@users.noreply.github.com" }
+]
+maintainers = [
+  { name = "Serhii Kupriienko", email = "skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = [
+  "tdd",
+  "mutation-testing",
+  "git-worktree",
+  "pr-gate",
+  "sarif",
+  "ai-code-review",
+  "mcp"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.11.0",
+  "mypy>=1.14.0"
+]
+
+[project.scripts]
+undo-fix-gate = "undo_fix_gate.cli:main"
+undo-fix-gate-mcp = "undo_fix_gate.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/undo-fix-gate"
+Repository = "https://github.com/skupriienko/undo-fix-gate"
+Issues = "https://github.com/skupriienko/undo-fix-gate/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-W error"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
