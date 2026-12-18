@@ -9,15 +9,17 @@ from undo_fix_gate import audit_pr_slice, to_sarif
 
 
 def _init_repo(repo: Path) -> None:
-    subprocess.run(["git", "-C", str(repo), "init", "-b", "main"], check=True)
-    subprocess.run(["git", "-C", str(repo), "config", "user.name", "Test"], check=True)
+    subprocess.run(["git", "-C", str(repo), "init", "-b", "main"], check=True, timeout=30)
+    subprocess.run(["git", "-C", str(repo), "config", "user.name", "Test"], check=True, timeout=30)
     subprocess.run(
-        ["git", "-C", str(repo), "config", "user.email", "test@example.invalid"], check=True
+        ["git", "-C", str(repo), "config", "user.email", "test@example.invalid"],
+        check=True,
+        timeout=30,
     )
     (repo / "src.py").write_text("x = 1\n")
     (repo / "pyproject.toml").write_text("[project]\nname='x'\n")
-    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True)
-    subprocess.run(["git", "-C", str(repo), "commit", "-m", "init"], check=True)
+    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True, timeout=30)
+    subprocess.run(["git", "-C", str(repo), "commit", "-m", "init"], check=True, timeout=30)
 
 
 def test_slice_passes_within_budget(tmp_path: Path) -> None:

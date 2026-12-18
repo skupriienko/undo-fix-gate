@@ -13,15 +13,19 @@ from undo_fix_gate import audit_pr_slice, to_sarif
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp)
-        subprocess.run(["git", "-C", str(repo), "init", "-b", "main"], check=True)
-        subprocess.run(["git", "-C", str(repo), "config", "user.name", "Demo"], check=True)
+        subprocess.run(["git", "-C", str(repo), "init", "-b", "main"], check=True, timeout=30)
         subprocess.run(
-            ["git", "-C", str(repo), "config", "user.email", "demo@example.invalid"], check=True
+            ["git", "-C", str(repo), "config", "user.name", "Demo"], check=True, timeout=30
+        )
+        subprocess.run(
+            ["git", "-C", str(repo), "config", "user.email", "demo@example.invalid"],
+            check=True,
+            timeout=30,
         )
         (repo / "app.py").write_text("x = 1\n")
         (repo / "pyproject.toml").write_text("[project]\nname='demo'\n")
-        subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True)
-        subprocess.run(["git", "-C", str(repo), "commit", "-m", "init"], check=True)
+        subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True, timeout=30)
+        subprocess.run(["git", "-C", str(repo), "commit", "-m", "init"], check=True, timeout=30)
 
         (repo / "pyproject.toml").write_text("[project]\nname='demo'\nversion='1.0.1'\n")
         report = audit_pr_slice(repo, max_loc=700)
