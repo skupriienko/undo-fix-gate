@@ -83,9 +83,7 @@ def audit_pr_slice(
     root = Path(repo_dir).resolve()
     git = shutil.which("git") or "/usr/bin/git"
     sens = (
-        tuple(sensitive_patterns)
-        if sensitive_patterns is not None
-        else DEFAULT_SENSITIVE_PATTERNS
+        tuple(sensitive_patterns) if sensitive_patterns is not None else DEFAULT_SENSITIVE_PATTERNS
     )
 
     numstat = subprocess.run(

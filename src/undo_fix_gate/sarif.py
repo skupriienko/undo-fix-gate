@@ -8,8 +8,7 @@ from undo_fix_gate.slice_gate import SliceReport
 from undo_fix_gate.witness import WitnessReport
 
 _SARIF_SCHEMA = (
-    "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/"
-    "Schemata/sarif-schema-2.1.0.json"
+    "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json"
 )
 
 _RULES: list[dict[str, Any]] = [
